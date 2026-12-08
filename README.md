@@ -219,7 +219,7 @@ scripts\Package.bat
 1. 调用 `Build.bat` 重新编译两个工程；
 2. 为每个模块建立独立的临时暂存目录（`<模块>\obj\packaging`）；
 3. 复制该模块的 Release 输出、README 和运行说明，排除 `*.pdb` / `*.xml`；
-4. ChmGenerator 额外复制 `C:\Users\ASUS\Downloads\htmlhelp.exe` 到暂存目录；
+4. ChmGenerator 额外复制 `htmlhelp.exe` 到暂存目录（按 `HTMLHELP_EXE` 环境变量、`ChmGenerator\htmlhelp.exe`、`scripts\htmlhelp.exe`、`C:\Users\ASUS\Downloads\htmlhelp.exe` 的顺序查找）；
 5. 为每个模块生成应用 zip 包；
 6. 调用 `ISCC.exe` 分别编译 `scripts\setup\ChmGenerator.iss` 和 `HtmlBase64Embedder.iss`，生成安装程序并清理暂存目录。
 
@@ -236,7 +236,7 @@ scripts\Package.bat
 
 > 安装程序默认按当前用户安装到 `{autopf}\ChmGenerator` / `{autopf}\HtmlBase64Embedder`，创建开始菜单快捷方式，可选桌面快捷方式。
 >
-> `htmlhelp.exe` 是 HTML Help Workshop 安装程序，同时包含在 CHM 生成器的安装目录和免安装 zip 中，方便在目标机器上补齐 `hhc.exe`。它的来源路径固定为 `C:\Users\ASUS\Downloads\htmlhelp.exe`，路径变化时请修改 `scripts\Package.ps1` 中的 `$HtmlHelpInstaller`。
+> `htmlhelp.exe` 是 HTML Help Workshop 安装程序，同时包含在 CHM 生成器的安装目录和免安装 zip 中，方便在目标机器上补齐 `hhc.exe`。仓库内已跟踪 `ChmGenerator\htmlhelp.exe`，`scripts\Package.ps1` 依次从 `HTMLHELP_EXE` 环境变量、`ChmGenerator\htmlhelp.exe`、`scripts\htmlhelp.exe`、`C:\Users\ASUS\Downloads\htmlhelp.exe` 查找该文件，因此 CI 与本地打包使用同一份文件。
 >
 > 版本号会自动从各工程的 `Properties\AssemblyInfo.cs` 读取，无需手工修改脚本。
 
@@ -304,7 +304,7 @@ README.md
 
 **打包提示找不到 htmlhelp.exe**
 
-确认 `C:\Users\ASUS\Downloads\htmlhelp.exe` 存在；如果文件已移动，修改 `scripts\Package.ps1` 中的 `$HtmlHelpInstaller` 路径。
+确认 `ChmGenerator\htmlhelp.exe` 存在（仓库中已跟踪该文件）；也可以设置 `HTMLHELP_EXE` 环境变量指向其他位置，或在 `scripts\htmlhelp.exe`、`C:\Users\ASUS\Downloads\htmlhelp.exe` 放置该文件。
 
 **编译脚本提示拒绝旧 MSBuild**
 

@@ -7,7 +7,16 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 $Publish = Join-Path $Root "publish"
 $ReadmePath = Join-Path $Root "README.md"
-$HtmlHelpInstaller = "C:\Users\ASUS\Downloads\htmlhelp.exe"
+$HtmlHelpInstaller = if ($env:HTMLHELP_EXE) {
+    $env:HTMLHELP_EXE
+}
+else {
+    @(
+        (Join-Path $Root "ChmGenerator\htmlhelp.exe"),
+        (Join-Path $PSScriptRoot "htmlhelp.exe"),
+        "C:\Users\ASUS\Downloads\htmlhelp.exe"
+    ) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+}
 
 trap {
     Write-Host ""
@@ -135,8 +144,8 @@ $InnoCompiler = Find-InnoCompiler
 if (-not $InnoCompiler) {
     throw "Inno Setup 6 compiler (ISCC.exe) was not found. Install Inno Setup 6 or add its folder to PATH."
 }
-if (-not (Test-Path -LiteralPath $HtmlHelpInstaller)) {
-    throw "htmlhelp.exe was not found: $HtmlHelpInstaller"
+if (-not $HtmlHelpInstaller -or -not (Test-Path -LiteralPath $HtmlHelpInstaller)) {
+    throw "htmlhelp.exe was not found. Put it at ChmGenerator\htmlhelp.exe, set the HTMLHELP_EXE environment variable, or place it at C:\Users\ASUS\Downloads\htmlhelp.exe."
 }
 Write-Host "[INFO] Inno Setup compiler: $InnoCompiler" -ForegroundColor Cyan
 Write-Host "[INFO] htmlhelp.exe: $HtmlHelpInstaller" -ForegroundColor Cyan

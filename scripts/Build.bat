@@ -51,7 +51,7 @@ if not errorlevel 1 (
 
 echo [INFO] MSBuild: %MSBUILD%
 echo [INFO] Restore NuGet packages and rebuild Release ^| Any CPU...
-"%MSBUILD%" "%SLN%" /restore /t:Rebuild /p:Configuration=Release /p:Platform="Any CPU" /m /v:m
+"%MSBUILD%" "%SLN%" /restore /t:Rebuild /p:Configuration=Release /p:Platform="Any CPU" /p:RestorePackagesConfig=true /m /v:m
 if errorlevel 1 (
   echo [ERROR] Build failed.
   exit /b 1
