@@ -7,6 +7,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 
 namespace ChmGenerator
@@ -48,8 +49,34 @@ namespace ChmGenerator
             return brush;
         }
 
+        private void ApplyTitleBarIcon()
+        {
+            if (AppIcon == null ||
+                !(Template?.FindName("Bar_ModernPortal", this) is Border bar) ||
+                !(bar.Child is Grid barGrid) ||
+                barGrid.Children.Count == 0 ||
+                !(barGrid.Children[0] is StackPanel leftPanel) ||
+                leftPanel.Children.Count == 0)
+            {
+                return;
+            }
+
+            var icon = new Image
+            {
+                Source = AppIcon,
+                Width = 18,
+                Height = 18,
+                Margin = new Thickness(0, 0, 10, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                Stretch = Stretch.Uniform
+            };
+            leftPanel.Children.RemoveAt(0);
+            leftPanel.Children.Insert(0, icon);
+        }
+
         private void OnWindowLoaded(object sender, RoutedEventArgs e)
         {
+            ApplyTitleBarIcon();
             UpdateCompilerStatus();
             UpdateTaskSummary();
             UpdateCommandState();

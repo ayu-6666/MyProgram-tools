@@ -6,6 +6,8 @@
         xmlns:AyuUI="clr-namespace:AyuUI.Controll.Controls;assembly=AyuUI.Controll"
         xmlns:icon="clr-namespace:AyuUI.Controll.Controls.PackIcon;assembly=AyuUI.Controll"
         xmlns:local="clr-namespace:ChmGenerator"
+        AppIcon="favicon.ico"
+        Icon="favicon.ico"
         mc:Ignorable="d"
         StyleMode="ModernPortal"
         Title="CHM 手册文档生成器"

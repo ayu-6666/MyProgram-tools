@@ -20,6 +20,7 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir={#OutputDir}
 OutputBaseFilename=HtmlBase64Embedder_Setup_V{#AppVersion}
+SetupIconFile=..\..\HtmlBase64Embedder\favicon.ico
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -38,8 +39,8 @@ Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: 
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\HTML Base64 嵌入工具"; Filename: "{app}\HtmlBase64Embedder.exe"
-Name: "{autodesktop}\HTML Base64 嵌入工具"; Filename: "{app}\HtmlBase64Embedder.exe"; Tasks: desktopicon
+Name: "{group}\HTML Base64 嵌入工具"; Filename: "{app}\HtmlBase64Embedder.exe"; IconFilename: "{app}\HtmlBase64Embedder.exe"
+Name: "{autodesktop}\HTML Base64 嵌入工具"; Filename: "{app}\HtmlBase64Embedder.exe"; IconFilename: "{app}\HtmlBase64Embedder.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\HtmlBase64Embedder.exe"; Description: "启动 HTML Base64 嵌入工具"; Flags: nowait postinstall skipifsilent

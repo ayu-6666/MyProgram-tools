@@ -20,6 +20,7 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir={#OutputDir}
 OutputBaseFilename=ChmGenerator_Setup_V{#AppVersion}
+SetupIconFile=..\..\ChmGenerator\favicon.ico
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -38,8 +39,8 @@ Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: 
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\CHM 文档生成器"; Filename: "{app}\ChmGenerator.exe"
-Name: "{autodesktop}\CHM 文档生成器"; Filename: "{app}\ChmGenerator.exe"; Tasks: desktopicon
+Name: "{group}\CHM 文档生成器"; Filename: "{app}\ChmGenerator.exe"; IconFilename: "{app}\ChmGenerator.exe"
+Name: "{autodesktop}\CHM 文档生成器"; Filename: "{app}\ChmGenerator.exe"; IconFilename: "{app}\ChmGenerator.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\ChmGenerator.exe"; Description: "启动 CHM 文档生成器"; Flags: nowait postinstall skipifsilent

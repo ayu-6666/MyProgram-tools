@@ -5,6 +5,8 @@
         Title="HTML 资源文件 转Base64文档转化工具"
         Height="780" Width="1180"
         MinHeight="640" MinWidth="980"
+        AppIcon="favicon.ico"
+        Icon="favicon.ico"
         WindowStartupLocation="CenterScreen"
         Background="#F4F6FA"
         FontFamily="Microsoft YaHei UI"
@@ -84,7 +86,7 @@
         </Grid>
 
         <DockPanel Grid.Row="5" Margin="0,12,0,0">
-            <TextBlock x:Name="VersionText" Text=".NET Framework 4.8  |  Version 1.1.0" Foreground="#64748B" VerticalAlignment="Center"/>
+            <TextBlock x:Name="VersionText" Text=".NET Framework 4.8  |  Version 1.0.0" Foreground="#64748B" VerticalAlignment="Center"/>
             <Button x:Name="ConvertButton" DockPanel.Dock="Right" Content="开始转换" Width="150" Height="40" Background="#2563EB" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Click="Convert_Click"/>
         </DockPanel>
     </Grid>
