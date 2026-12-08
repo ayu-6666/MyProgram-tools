@@ -1,4 +1,5 @@
-﻿using AyuUI.Controll.Controls;
+﻿using AyuUI.Controll.Commands;
+using AyuUI.Controll.Controls;
 using AyuUI.Controll.Dialogs;
 using ChmGenerator.Models;
 using System;
@@ -25,7 +26,7 @@ namespace ChmGenerator
         {
             InitializeComponent();
             TaskGrid.ItemsSource = _tasks;
-
+            this.HelpCommand = new RelayCommand(ShowAbout);
             _tasks.CollectionChanged += (_, __) =>
             {
                 UpdateTaskSummary();
@@ -35,6 +36,11 @@ namespace ChmGenerator
             Loaded += OnWindowLoaded;
         }
 
+        private void ShowAbout()
+        {
+            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            AyuMessageBox.Info($"CHM 文档生成器\n\n作者：yiyangyu\n版本：v{version}\n这是一个用于HTML生成 CHM 帮助文档的工具", "关于");
+        }
         private static SolidColorBrush CreateBrush(byte r, byte g, byte b)
         {
             var brush = new SolidColorBrush(Color.FromRgb(r, g, b));

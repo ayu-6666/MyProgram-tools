@@ -1,4 +1,6 @@
+using AyuUI.Controll.Commands;
 using AyuUI.Controll.Controls;
+using AyuUI.Controll.Dialogs;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 using System;
@@ -24,6 +26,12 @@ namespace HtmlBase64Embedder
         public MainWindow()
         {
             InitializeComponent();
+            this.HelpCommand = new RelayCommand(ShowAbout);
+        }
+        private void ShowAbout()
+        {
+            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            AyuMessageBox.Info($"HTML 资源文件 转Base64文档转化工具\n\n作者：yiyangyu\n版本：v{version}\n这是一个用于HTML资源文件转换为Base64编码的工具", "关于");
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)

@@ -3,9 +3,16 @@ name: Windows Build and Release
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
+    tags: [ 'v*', 'V*' ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: '要上传产物的已有 Release tag（例如 V1.0.0）；留空则只构建'
+        required: false
+        type: string
+  release:
+    types: [ published ]
 
 permissions:
   contents: read
@@ -58,11 +65,39 @@ jobs:
           path: publish/*
           if-no-files-found: error
 
-      - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish GitHub Release assets
+        if: >-
+          github.event_name == 'release' ||
+          startsWith(github.ref, 'refs/tags/') ||
+          (github.event_name == 'workflow_dispatch' && inputs.tag != '')
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          $files = Get-ChildItem -LiteralPath publish -File | ForEach-Object { $_.FullName }
-          gh release create $env:GITHUB_REF_NAME @files --title $env:GITHUB_REF_NAME --generate-notes --verify-tag
+          $tag = if ($env:RELEASE_TAG) { $env:RELEASE_TAG } elseif ($env:INPUT_TAG) { $env:INPUT_TAG } else { $env:GITHUB_REF_NAME }
+          $files = @(Get-ChildItem -LiteralPath publish -File | ForEach-Object { $_.FullName })
+          if ($files.Count -eq 0) {
+            throw 'publish 目录中没有可上传的产物。'
+          }
+          Write-Host "Release tag: $tag"
+          $files | ForEach-Object { Write-Host "  asset: $_" }
+
+          $previousErrorAction = $ErrorActionPreference
+          $ErrorActionPreference = 'SilentlyContinue'
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>&1 | Out-Null
+          $releaseExists = ($LASTEXITCODE -eq 0)
+          $ErrorActionPreference = $previousErrorAction
+
+          if ($releaseExists) {
+            Write-Host "Release $tag 已存在，上传并覆盖同名产物..."
+            gh release upload $tag @files --clobber --repo $env:GITHUB_REPOSITORY
+          }
+          else {
+            Write-Host "Release $tag 不存在，创建并上传产物..."
+            gh release create $tag @files --title $tag --generate-notes --verify-tag --repo $env:GITHUB_REPOSITORY
+          }
+          if ($LASTEXITCODE -ne 0) {
+            throw "上传产物到 Release $tag 失败（gh 退出码 $LASTEXITCODE）。"
+          }

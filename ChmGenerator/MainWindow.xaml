@@ -8,7 +8,7 @@
         xmlns:local="clr-namespace:ChmGenerator"
         mc:Ignorable="d"
         StyleMode="ModernPortal"
-        Title="WPF CHM 文档单个 / 批量生成器"
+        Title="CHM 手册文档生成器"
         Width="1180"
         Height="820"
         MinWidth="1020"
