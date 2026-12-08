@@ -1,0 +1,8 @@
+CHM 文档生成器 1.0.0
+
+需要 Windows 10/11，并安装 .NET Framework 4.8。
+生成 CHM 需要安装 HTML Help Workshop，并确保 hhc.exe 路径正确。
+默认路径：C:\Program Files (x86)\HTML Help Workshop\hhc.exe
+本安装目录内附带 htmlhelp.exe，可运行它安装 HTML Help Workshop。
+请保持 ChmGenerator.exe、同目录 DLL 和 ChmGenerator.exe.config 在一起。
+从开始菜单或桌面快捷方式启动 ChmGenerator.exe。

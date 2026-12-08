@@ -1,0 +1,6 @@
+HTML Base64 Embedder 1.1.0
+
+需要 Windows 10/11，并安装 .NET Framework 4.8。
+网页预览需要 Microsoft Edge WebView2 运行时。Windows 11 通常已经自带。
+请保持 HtmlBase64Embedder.exe、同目录 DLL、exe.config 和 runtimes 文件夹在一起。
+直接双击 HtmlBase64Embedder.exe。
