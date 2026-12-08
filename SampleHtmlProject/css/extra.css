@@ -1,0 +1,6 @@
+.badge {
+  margin-top: 12px;
+  min-height: 56px;
+  padding: 12px;
+  background: #e2e8f0 url("../assets/demo-2x.svg") center / contain no-repeat;
+}

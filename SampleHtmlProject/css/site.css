@@ -1,0 +1,24 @@
+@import "extra.css";
+
+@font-face {
+  font-family: "Demo Embedded";
+  src: url("../assets/demo.woff2") format("woff2");
+  font-display: swap;
+}
+
+body {
+  margin: 24px;
+  color: #172033;
+  font-family: "Demo Embedded", "Microsoft YaHei UI", sans-serif;
+}
+
+.hero {
+  margin-top: 16px;
+  min-height: 88px;
+  padding: 24px;
+  color: white;
+  background-image: url("../assets/demo.svg");
+  background-image: image-set(url("../assets/demo.svg") 1x, url("../assets/demo-2x.svg") 2x);
+  background-image: -webkit-image-set(url("../assets/demo.svg") 1x, "../assets/demo-2x.svg" 2x);
+  background-size: cover;
+}

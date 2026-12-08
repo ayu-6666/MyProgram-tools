@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>HTML Base64 示例</title>
+  <link rel="icon" href="assets/demo.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <h1>HTML Base64 示例</h1>
+  <p>转换后，本页图片、srcset、CSS 背景、JS 字符串和字体会变成 Base64。</p>
+  <picture>
+    <source srcset="assets/demo-2x.svg 2x, assets/demo.svg 1x">
+    <img src="assets/demo.svg" alt="picture">
+  </picture>
+  <img src="assets/demo.svg" srcset="assets/demo.svg 1x, assets/demo-2x.svg 2x" alt="响应式示例" width="240">
+  <img src="https://router.vuejs.org/logo.svg" alt="站点根路径" width="160">
+  <div class="hero">CSS image-set / url 背景</div>
+  <div class="badge">@import 进来的背景</div>
+  <img id="js-img" alt="JS 引用" width="240" src="https://vuepress.vuejs.org/images/hero.png">
+  <p>这个链接保留文件路径：<a href="assets/unused.svg">unused.svg</a></p>
+  <p>远程地址保持不变：<a href="https://unpkg.com/vue-router@5.6.1/dist/vue-router.esm-browser.js">vue-router</a></p>
+  <script>
+    var inlineIcon = "assets/demo.svg";
+  </script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

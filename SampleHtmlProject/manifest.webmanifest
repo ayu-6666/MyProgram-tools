@@ -1,0 +1,6 @@
+{
+  "name": "Html Base64 Sample",
+  "icons": [
+    { "src": "assets/demo.svg", "sizes": "240x100", "type": "image/svg+xml" }
+  ]
+}
