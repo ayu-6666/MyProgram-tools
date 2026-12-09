@@ -19,5 +19,4 @@ if not "%RC%"=="0" (
   echo [OK] Packaging finished.
 )
 
-if "%NO_PAUSE%"=="0" pause
 exit /b %RC%

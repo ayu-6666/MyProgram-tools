@@ -55,7 +55,7 @@ function Remove-PathWithRetry {
 function Stop-ProcessesUsingPublish {
     $publishPrefix = [System.IO.Path]::GetFullPath($Publish).TrimEnd('\') + '\'
 
-    foreach ($name in @("ChmGenerator", "HtmlBase64Embedder")) {
+    foreach ($name in @("ChmGenerator", "HtmlBase64Embedder", "FavIconMaker")) {
         Get-Process -Name $name -ErrorAction SilentlyContinue | ForEach-Object {
             try {
                 $exePath = $_.Path
@@ -74,15 +74,37 @@ function Stop-ProcessesUsingPublish {
 }
 
 function Get-ProjectVersion {
-    param([string]$AssemblyInfoPath)
+    param(
+        [string]$AssemblyInfoPath,
+        [string]$ProjectPath
+    )
 
-    $text = [System.IO.File]::ReadAllText($AssemblyInfoPath)
-    $match = [regex]::Match($text, 'AssemblyVersion\("([^"]+)"\)')
-    if (-not $match.Success) {
-        throw "Cannot read AssemblyVersion from $AssemblyInfoPath"
+    $version = $null
+
+    if ($AssemblyInfoPath -and (Test-Path -LiteralPath $AssemblyInfoPath)) {
+        $text = [System.IO.File]::ReadAllText($AssemblyInfoPath)
+        $match = [regex]::Match($text, 'AssemblyVersion\("([^"]+)"\)')
+        if ($match.Success) {
+            $version = $match.Groups[1].Value
+        }
     }
 
-    $version = $match.Groups[1].Value
+    if (-not $version -and $ProjectPath -and (Test-Path -LiteralPath $ProjectPath)) {
+        $text = [System.IO.File]::ReadAllText($ProjectPath)
+        $match = [regex]::Match($text, '<Version>([^<]+)</Version>')
+        if ($match.Success) {
+            $version = $match.Groups[1].Value.Trim()
+        }
+        else {
+            # SDK 风格工程未写 <Version> 时，默认程序集版本为 1.0.0
+            $version = "1.0.0"
+        }
+    }
+
+    if (-not $version) {
+        throw "Cannot read project version from '$AssemblyInfoPath' or '$ProjectPath'."
+    }
+
     $parts = $version.Split(".")
     if ($parts.Length -eq 4 -and $parts[3] -eq "0") {
         $version = ($parts[0..2] -join ".")
@@ -174,6 +196,12 @@ $modules = @(
         OutputDir    = Join-Path $Root "ChmGenerator\bin\$Configuration"
         AssemblyInfo = Join-Path $Root "ChmGenerator\Properties\AssemblyInfo.cs"
         NoticeFile   = Join-Path $PSScriptRoot "runtime-notice-chm.txt"
+    },
+    @{
+        Name         = "FavIconMaker"
+        OutputDir    = Join-Path $Root "FavIconMaker\bin\$Configuration\net8.0-windows"
+        ProjectPath  = Join-Path $Root "FavIconMaker\FavIconMaker.csproj"
+        NoticeFile   = Join-Path $PSScriptRoot "runtime-notice-favicon.txt"
     }
 )
 
@@ -185,7 +213,7 @@ $versions = @{}
 
 foreach ($module in $modules) {
     $name = $module.Name
-    $version = Get-ProjectVersion -AssemblyInfoPath $module.AssemblyInfo
+    $version = Get-ProjectVersion -AssemblyInfoPath $module.AssemblyInfo -ProjectPath $module.ProjectPath
     $versions[$name] = $version
 
     $stageDir = Join-Path $Root "$name\obj\packaging\stage"

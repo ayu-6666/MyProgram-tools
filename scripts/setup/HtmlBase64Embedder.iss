@@ -37,10 +37,11 @@ Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: 
 
 [Files]
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\HtmlBase64Embedder\favicon.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\HTML Base64 嵌入工具"; Filename: "{app}\HtmlBase64Embedder.exe"; IconFilename: "{app}\HtmlBase64Embedder.exe"
-Name: "{autodesktop}\HTML Base64 嵌入工具"; Filename: "{app}\HtmlBase64Embedder.exe"; IconFilename: "{app}\HtmlBase64Embedder.exe"; Tasks: desktopicon
+Name: "{group}\HTML Base64 嵌入工具"; Filename: "{app}\HtmlBase64Embedder.exe"; IconFilename: "{app}\favicon.ico"
+Name: "{autodesktop}\HTML Base64 嵌入工具"; Filename: "{app}\HtmlBase64Embedder.exe"; IconFilename: "{app}\favicon.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\HtmlBase64Embedder.exe"; Description: "启动 HTML Base64 嵌入工具"; Flags: nowait postinstall skipifsilent

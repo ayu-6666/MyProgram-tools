@@ -40,7 +40,7 @@ namespace ChmGenerator
         private void ShowAbout()
         {
             var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
-            AyuMessageBox.Info($"CHM 文档生成器\n\n作者：yiyangyu\n版本：v{version}\n这是一个用于HTML生成 CHM 帮助文档的工具", "关于");
+            AyuMessageBox.Info($"CHM 文档生成器\n\n作者：yiyangyu\n版本：v{version}\n这是一个用于HTML生成 CHM 帮助文档的工具", "关于v" + version);
         }
         private static SolidColorBrush CreateBrush(byte r, byte g, byte b)
         {

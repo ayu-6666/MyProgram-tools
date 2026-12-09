@@ -1,0 +1,6 @@
+FavIcon 图标制作工具 1.0.0
+
+需要 Windows 10/11，并安装 .NET 8 Desktop Runtime（与系统架构一致）。
+请保持 FavIconMaker.exe、FavIconMaker.dll、FavIconMaker.deps.json、
+FavIconMaker.runtimeconfig.json 和同目录 DLL 在一起。
+从开始菜单、桌面快捷方式或直接双击 FavIconMaker.exe 启动。

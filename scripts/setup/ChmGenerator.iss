@@ -37,10 +37,11 @@ Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: 
 
 [Files]
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\ChmGenerator\favicon.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\CHM 文档生成器"; Filename: "{app}\ChmGenerator.exe"; IconFilename: "{app}\ChmGenerator.exe"
-Name: "{autodesktop}\CHM 文档生成器"; Filename: "{app}\ChmGenerator.exe"; IconFilename: "{app}\ChmGenerator.exe"; Tasks: desktopicon
+Name: "{group}\CHM 文档生成器"; Filename: "{app}\ChmGenerator.exe"; IconFilename: "{app}\favicon.ico"
+Name: "{autodesktop}\CHM 文档生成器"; Filename: "{app}\ChmGenerator.exe"; IconFilename: "{app}\favicon.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\ChmGenerator.exe"; Description: "启动 CHM 文档生成器"; Flags: nowait postinstall skipifsilent

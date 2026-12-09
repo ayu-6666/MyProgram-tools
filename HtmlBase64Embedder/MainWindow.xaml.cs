@@ -32,7 +32,7 @@ namespace HtmlBase64Embedder
         {
             var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
             VersionText.Text = $"HTML 资源文件 转Base64文档转化工具 v{version}";
-            AyuMessageBox.Info($"HTML 资源文件 转Base64文档转化工具\n\n作者：yiyangyu\n版本：v{version}\n这是一个用于HTML资源文件转换为Base64编码的工具", "关于");
+            AyuMessageBox.Info($"HTML 资源文件 转Base64文档转化工具\n\n作者：yiyangyu\n版本：v{version}\n这是一个用于HTML资源文件转换为Base64编码的工具", "关于v" + version);
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
