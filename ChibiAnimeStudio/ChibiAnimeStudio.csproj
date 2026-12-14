@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AyuUI.Controll" Version="1.1.4" />
+    <PackageReference Include="AyuUI.Controll" Version="1.1.5" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
   </ItemGroup>
 

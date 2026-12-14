@@ -1,0 +1,9 @@
+ChibiAnimeStudio Q版动漫视频制作工坊 1.0.0
+
+需要 Windows 10/11，并安装 .NET 8 Desktop Runtime（与系统架构一致）。
+导出 MP4 成片需要 FFmpeg：请安装 FFmpeg，把 ffmpeg.exe 和 ffprobe.exe 放到本目录，
+或设置 FFMPEG_PATH 环境变量指向这两个程序所在目录。
+配音优先调用厂商 TTS 接口；调用失败或无接口密钥时自动使用 Windows 内置语音（System.Speech）兜底。
+请保持 ChibiAnimeStudio.exe、ChibiAnimeStudio.dll、ChibiAnimeStudio.deps.json、
+ChibiAnimeStudio.runtimeconfig.json 和同目录 DLL 在一起。
+从开始菜单、桌面快捷方式或直接双击 ChibiAnimeStudio.exe 启动。

@@ -55,7 +55,7 @@ function Remove-PathWithRetry {
 function Stop-ProcessesUsingPublish {
     $publishPrefix = [System.IO.Path]::GetFullPath($Publish).TrimEnd('\') + '\'
 
-    foreach ($name in @("ChmGenerator", "HtmlBase64Embedder", "FavIconMaker")) {
+    foreach ($name in @("ChmGenerator", "HtmlBase64Embedder", "FavIconMaker", "ChibiAnimeStudio")) {
         Get-Process -Name $name -ErrorAction SilentlyContinue | ForEach-Object {
             try {
                 $exePath = $_.Path
@@ -202,6 +202,13 @@ $modules = @(
         OutputDir    = Join-Path $Root "FavIconMaker\bin\$Configuration\net8.0-windows"
         ProjectPath  = Join-Path $Root "FavIconMaker\FavIconMaker.csproj"
         NoticeFile   = Join-Path $PSScriptRoot "runtime-notice-favicon.txt"
+    },
+    @{
+        Name         = "ChibiAnimeStudio"
+        OutputDir    = Join-Path $Root "ChibiAnimeStudio\bin\$Configuration\net8.0-windows"
+        ProjectPath  = Join-Path $Root "ChibiAnimeStudio\ChibiAnimeStudio.csproj"
+        NoticeFile   = Join-Path $PSScriptRoot "runtime-notice-chibi.txt"
+        ReadmePath   = Join-Path $Root "ChibiAnimeStudio\README.md"
     }
 )
 
@@ -224,8 +231,9 @@ foreach ($module in $modules) {
     try {
         Copy-BuildOutput -SourceDir $module.OutputDir -StageDir $stageDir
 
-        if (Test-Path -LiteralPath $ReadmePath) {
-            Copy-Item -LiteralPath $ReadmePath -Destination (Join-Path $stageDir "README.md") -Force
+        $moduleReadme = if ($module.ReadmePath) { $module.ReadmePath } else { $ReadmePath }
+        if ($moduleReadme -and (Test-Path -LiteralPath $moduleReadme)) {
+            Copy-Item -LiteralPath $moduleReadme -Destination (Join-Path $stageDir "README.md") -Force
         }
         Copy-Item -LiteralPath $module.NoticeFile -Destination (Join-Path $stageDir "运行说明.txt") -Force
 
