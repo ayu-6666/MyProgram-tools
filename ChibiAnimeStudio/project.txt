@@ -1,0 +1,27 @@
+ChibiAnimeStudio/
+├── ChibiAnimeStudio.csproj
+├── App.xaml
+├── App.xaml.cs
+├── StoryboardItem.cs
+├── VendorConfigModel.cs
+├── Services/
+│   ├── Providers/
+│   │   ├── IAnimeAiProvider.cs
+│   │   ├── OpenAiCompatibleProvider.cs
+│   │   ├── AliyunDashScopeProvider.cs
+│   │   ├── KlingProvider.cs
+│   │   ├── ComfyUiProvider.cs
+│   │   └── ProviderRouter.cs
+│   ├── VendorConfigStore.cs
+│   ├── ProjectStateStore.cs
+│   ├── TtsAndTimelineService.cs
+│   └── FfmpegComposerService.cs
+├── MainWindow.xaml
+├── MainWindow.xaml.cs
+├── favicon.ico
+├── workflows/          # 本地 ComfyUI API 工作流 JSON（默认空，自行放入）
+└── README.md
+
+编译与打包统一使用仓库根目录脚本：
+  scripts\Build.bat     只编译
+  scripts\Package.bat   编译并生成安装包与 zip（输出到 publish）
