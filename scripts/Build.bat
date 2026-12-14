@@ -72,8 +72,14 @@ if not exist "%CD%\FavIconMaker\bin\Release\net8.0-windows\FavIconMaker.exe" (
   exit /b 1
 )
 
+if not exist "%CD%\ChibiAnimeStudio\bin\Release\net8.0-windows\ChibiAnimeStudio.exe" (
+  echo [ERROR] Build finished without ChibiAnimeStudio\bin\Release\net8.0-windows\ChibiAnimeStudio.exe
+  exit /b 1
+)
+
 echo [OK] Build completed:
 echo      HtmlBase64Embedder\bin\Release\HtmlBase64Embedder.exe
 echo      ChmGenerator\bin\Release\ChmGenerator.exe
 echo      FavIconMaker\bin\Release\net8.0-windows\FavIconMaker.exe
+echo      ChibiAnimeStudio\bin\Release\net8.0-windows\ChibiAnimeStudio.exe
 exit /b 0
